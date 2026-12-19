@@ -1,5 +1,5 @@
 mod system;
-
+mod meminfo;
 fn main() {
     println!(r#"
     ____            ___        __
@@ -9,8 +9,10 @@ fn main() {
     |____/ \__, |___/___|_| |_|_|  \___/
             |___/                  v0.1.0
     "#);
-    println!("{:<12} {}", "Hostname", system::get_hostname());
-    println!("{:<12} {}", "OS", system::get_os_release());
-    println!("{:<12} {}", "Kernel", system::get_kernel());
-    println!("{:<12} {}", "Uptime", system::get_uptime());
+    println!("{:<24} {}", "Hostname", system::get_hostname());
+    println!("{:<24} {}", "OS", system::get_os_release());
+    println!("{:<24} {}", "Kernel", system::get_kernel());
+    println!("{:<24} {}", "Uptime", system::get_uptime());
+    println!("{}", "=".repeat(42));
+    meminfo::get_meminfo();
 }
