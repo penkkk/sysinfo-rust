@@ -12,7 +12,7 @@ fn main() {
     println!("{:<24} {}", "Hostname", system::get_hostname());
     println!("{:<24} {}", "OS", system::get_os_release());
     println!("{:<24} {}", "Kernel", system::get_kernel());
-    println!("{:<24} {}", "Uptime", system::get_uptime());
+    system::get_uptime();
     println!("{}", "=".repeat(42));
     meminfo::get_meminfo();
 }

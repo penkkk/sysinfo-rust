@@ -23,10 +23,13 @@ pub fn get_kernel() -> String {
     content.trim().to_string()
 }
 
-pub fn get_uptime() -> f64 {
+pub fn get_uptime() {
     let content = fs::read_to_string("/proc/uptime").expect("Ошибка получения");
 
     let (val, _) = content.split_once(" ").unwrap();
-    let result: f64 = val.parse().unwrap();
-    result
+    let result = val.parse::<f64>().unwrap() as u64;
+    let minute = result / 60;
+    let seconds = result - (minute * 60);
+
+    println!("{:<24} {} минут {} секунд", "Uptime", minute, seconds);
 }
