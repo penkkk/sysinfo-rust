@@ -1,4 +1,5 @@
 mod cpu;
+mod disk;
 mod system;
 mod meminfo;
 fn main() {
@@ -19,5 +20,9 @@ fn main() {
     println!("{}", "=".repeat(42));
     if let Err(err) = cpu::get_cpuinfo() {
         eprintln!("Не удалось прочитать данные CPU: {err}");
+    }
+    println!("{}", "=".repeat(42));
+    if let Err(err) = disk::get_diskinfo() {
+        eprintln!("Не удалось прочитать данные дисков: {err}");
     }
 }
