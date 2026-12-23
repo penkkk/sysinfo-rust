@@ -1,3 +1,4 @@
+mod cpu;
 mod system;
 mod meminfo;
 fn main() {
@@ -15,4 +16,8 @@ fn main() {
     system::get_uptime();
     println!("{}", "=".repeat(42));
     meminfo::get_meminfo();
+    println!("{}", "=".repeat(42));
+    if let Err(err) = cpu::get_cpuinfo() {
+        eprintln!("Не удалось прочитать данные CPU: {err}");
+    }
 }
